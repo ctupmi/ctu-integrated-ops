@@ -1,0 +1,46 @@
+name = "ctu-integrated-ops-worker"
+main = "src/worker/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "development"
+APP_NAME = "CTU Integrated Operations Management System"
+DEFAULT_LANGUAGE = "id"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ctu-integrated-ops-db"
+database_id = ""
+
+[[kv_namespaces]]
+binding = "SESSION_KV"
+id = ""
+preview_id = ""
+
+# R2 buckets for temporary file processing
+[[r2_buckets]]
+binding = "TEMP_FILES"
+bucket_name = "ctu-temp-files"
+preview_bucket_name = "ctu-temp-files-preview"
+
+[triggers]
+crons = ["0 17 * * *"]  # 00:00 WIB = 17:00 UTC
+
+[observability]
+enabled = true
+
+[build]
+command = "npm run build"
+watch_dir = "src"
+
+# B2 Bucket Configuration (set via wrangler secret put)
+# Bucket 1: cloudflare-inventory
+#   keyID: 005844e175fd5330000000001
+#   applicationKey: K005JgpISvQ22GcL0iQ+tlQdDMYaZEQ
+#   Categories: Inventory, HSSE, Request Barang
+#
+# Bucket 2: cloudflare-ctu-pctgl
+#   keyID: 003c911c542db4a0000000003
+#   applicationKey: K003pAlTjtjpDHQ8vBgi1jj3jbJ2+2o
+#   Categories: Operation CTU, Utilisasi PCTGL, SOP CTU

@@ -1,0 +1,37 @@
+{
+  "name": "ctu-integrated-ops",
+  "version": "1.0.0",
+  "description": "CTU Integrated Operations Management System",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev src/frontend --binding WORKER=ctu-integrated-ops-worker",
+    "deploy": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy src/frontend",
+    "db:migrate": "wrangler d1 migrations apply ctu-integrated-ops-db",
+    "db:migrate:local": "wrangler d1 migrations apply ctu-integrated-ops-db --local",
+    "db:generate": "wrangler d1 migrations create ctu-integrated-ops-db",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.5.0",
+    "zod": "^3.23.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.6.0",
+    "uuid": "^10.0.0",
+    "@backblaze/b2": "^2.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240800.0",
+    "@types/node": "^22.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.5.0",
+    "wrangler": "^3.70.0",
+    "vitest": "^2.0.0",
+    "eslint": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0"
+  }
+}
